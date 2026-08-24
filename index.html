@@ -6,59 +6,52 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-900 text-slate-100 p-6 md:p-10 font-sans">
-  <div class="max-w-4xl mx-auto space-y-8">
-    <div>
-      <h1 class="text-3xl font-bold text-teal-400">Northstar Retail Co. — Live Inventory Sync</h1>
-      <p class="text-sm text-slate-400 mt-1">Assignment 2 Refactored Deliverable (Webhook Push Architecture & Query Service)</p>
-    </div>
+  <div class="max-w-3xl mx-auto space-y-6">
+    <header>
+      <h1 class="text-2xl font-bold text-teal-400">Northstar Retail Co. — Inventory Sync</h1>
+      <p class="text-xs text-slate-400 mt-1">Assignment 2 Refactored Deliverable (Webhook Push Architecture & Query Service)</p>
+    </header>
 
-    <!-- Section 1: Deprecated Polling Check -->
-    <div class="bg-slate-800/60 border border-slate-700 p-5 rounded-lg space-y-3">
-      <h2 class="text-lg font-semibold text-amber-400">1. Decommissioned Polling Endpoint Check</h2>
-      <p class="text-xs text-slate-300">Verifies that the old 5-minute poll mechanism was cleanly decommissioned and emits HTTP 410 Gone.</p>
-      <button onclick="testDeprecatedPoll()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold py-2 px-4 rounded">
+    <!-- Section 1: Deprecated Polling -->
+    <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-lg space-y-2">
+      <h2 class="text-sm font-bold text-amber-400">1. Decommissioned Polling Endpoint Check</h2>
+      <button onclick="testDeprecatedPoll()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold py-2 px-3 rounded">
         Test GET /api/poll (Deprecated)
       </button>
-      <pre id="pollOutput" class="bg-black/50 border border-slate-800 p-3 rounded text-xs font-mono text-slate-300 h-20 overflow-auto"></pre>
+      <pre id="pollOutput" class="bg-black/60 border border-slate-800 p-3 rounded text-xs font-mono text-slate-300 h-20 overflow-auto"></pre>
     </div>
 
-    <!-- Section 2: Real-Time Webhook Push -->
-    <div class="bg-slate-800/60 border border-slate-700 p-5 rounded-lg space-y-4">
-      <h2 class="text-lg font-semibold text-teal-300">2. Real-Time Webhook Push Dispatcher</h2>
-      <div>
-        <label class="block mb-1 text-xs font-medium text-slate-300">Push Event Payload (JSON):</label>
-        <textarea id="payload" rows="4" class="w-full bg-slate-950 border border-slate-700 p-3 rounded text-xs text-teal-400 font-mono">
+    <!-- Section 2: Webhook Push -->
+    <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-lg space-y-3">
+      <h2 class="text-sm font-bold text-teal-300">2. Real-Time Webhook Push Dispatcher</h2>
+      <textarea id="payload" rows="4" class="w-full bg-slate-950 border border-slate-700 p-2.5 rounded text-xs text-teal-400 font-mono">
 {
   "event": "inventory.updated",
   "sku": "SKU-4402",
   "stock": 250,
   "warehouse": "NA-East"
 }</textarea>
-      </div>
-
-      <div class="flex gap-3">
-        <button onclick="sendPushWebhook(false)" class="bg-teal-600 hover:bg-teal-500 text-white font-semibold py-2 px-4 rounded text-xs">
-          Push Valid Signed Webhook (200 OK)
+      <div class="flex gap-2">
+        <button onclick="sendPushWebhook(false)" class="bg-teal-600 hover:bg-teal-500 text-white font-semibold py-2 px-3 rounded text-xs">
+          Push Valid Webhook (200 OK)
         </button>
-        <button onclick="sendPushWebhook(true)" class="bg-rose-700 hover:bg-rose-600 text-white font-semibold py-2 px-4 rounded text-xs">
+        <button onclick="sendPushWebhook(true)" class="bg-rose-700 hover:bg-rose-600 text-white font-semibold py-2 px-3 rounded text-xs">
           Push Tampered Webhook (403 Forbidden)
         </button>
       </div>
-
-      <pre id="webhookOutput" class="bg-black/50 border border-slate-800 p-3 rounded text-xs font-mono text-slate-300 h-24 overflow-auto"></pre>
+      <pre id="webhookOutput" class="bg-black/60 border border-slate-800 p-3 rounded text-xs font-mono text-slate-300 h-24 overflow-auto"></pre>
     </div>
 
-    <!-- Section 3: Live Inventory Support Query -->
-    <div class="bg-slate-800/60 border border-slate-700 p-5 rounded-lg space-y-3">
-      <h2 class="text-lg font-semibold text-sky-400">3. Support Tool Inventory Query Contract</h2>
-      <p class="text-xs text-slate-300">Queries the internal cache to verify zero-regression on support tool queries.</p>
-      <div class="flex gap-3">
+    <!-- Section 3: Inventory Query -->
+    <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-lg space-y-2">
+      <h2 class="text-sm font-bold text-sky-400">3. Support Tool Inventory Query</h2>
+      <div class="flex gap-2">
         <input type="text" id="skuQuery" value="SKU-4402" class="bg-slate-950 border border-slate-700 px-3 py-1.5 rounded text-xs text-white" placeholder="Enter SKU">
-        <button onclick="queryInventory()" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold py-2 px-4 rounded text-xs">
+        <button onclick="queryInventory()" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold py-2 px-3 rounded text-xs">
           Query Stock (GET /api/inventory)
         </button>
       </div>
-      <pre id="inventoryOutput" class="bg-black/50 border border-slate-800 p-3 rounded text-xs font-mono text-slate-300 h-24 overflow-auto"></pre>
+      <pre id="inventoryOutput" class="bg-black/60 border border-slate-800 p-3 rounded text-xs font-mono text-slate-300 h-24 overflow-auto"></pre>
     </div>
   </div>
 

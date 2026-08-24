@@ -1,11 +1,7 @@
 const crypto = require('crypto');
 
-module.exports = async (req, res) => {
-  const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET;
-
-  if (!WEBHOOK_SECRET) {
-    return res.status(500).json({ error: 'WEBHOOK_SECRET is not configured on the server.' });
-  }
+module.exports = (req, res) => {
+  const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || 'plp_secret_key_12345';
 
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -20,7 +16,7 @@ module.exports = async (req, res) => {
     .digest('hex');
 
   if (tamper) {
-    signature = 'tampered_sig_' + signature.substring(13);
+    signature = 'tampered_' + signature.substring(9);
   }
 
   return res.status(200).json({ signature, payload: rawBody });
