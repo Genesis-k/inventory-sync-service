@@ -1,0 +1,12 @@
+{
+  "name": "northstar-inventory-sync",
+  "version": "2.0.0",
+  "description": "Northstar Retail Co. Real-Time Webhook Inventory Sync & Deprecated Poller",
+  "main": "api/webhook.js",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "crypto": "^1.0.1"
+  }
+}
